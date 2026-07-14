@@ -8,7 +8,7 @@ This is a smart contract documentation. If you're looking for general documentat
 
 Put simply, PWN DAO manages the PWN Protocol. What does that mean? The PWN DAO has the ability to change parameters such as the protocol borrowing fee and governance voting rewards. Additionally, the PWN DAO can remove and add new contracts in the PWN Protocol, thanks to the modular extendable architecture outlined in our [Core Protocol Documentation](../core/introduction.md). This section provides information about the architecture of the PWN DAO and explanation of its modules and plugins.
 
-First off, the PWN DAO is based on the [Aragon OSx Framework](https://docs.aragon.org/). This allows us to use an audited and proven architecture while being able to define our governance and add custom PWN plugins. Composability at it's finest. Now, let's see how PWN DAO governance works.
+First off, the PWN DAO is based on the [Aragon OSx Framework](https://docs.aragon.org/). This allows us to use an audited and proven architecture while being able to define our governance and add custom PWN plugins. Composability at its finest. Now, let's see how PWN DAO governance works.
 
 ## Governance
 

@@ -62,13 +62,13 @@ error AvailableCreditLimitExceeded(address owner, bytes32 id, uint256 utilized, 
 
 <summary><code>AvailableCreditLimitExceeded</code></summary>
 
-A AvailableCreditLimitExceeded error is thrown when&#x20;
+An `AvailableCreditLimitExceeded` error is thrown when utilizing credit would exceed the available credit limit for a given owner and id.
 
 This error has four parameters:
 
 * `address`**`owner`**
 * `bytes32`**`id`**
-* `uint256`**`utilzed`**
+* `uint256`**`utilized`**
 * `uint256`**`limit`**
 
 </details>

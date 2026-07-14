@@ -303,7 +303,7 @@ function _getLoanDuration(uint32 durationOrDate) internal view returns (uint32) 
 
 ### Errors
 
-The PWN Simple Loan Offer contract defines eight errors and no events.
+The PWN Simple Loan Proposal contract defines eight errors and no events.
 
 ```solidity
 error CallerNotLoanContract(address caller, address loanContract);
@@ -312,8 +312,7 @@ error InvalidCollateralStateFingerprint(bytes32 current, bytes32 proposed);
 error CallerIsNotStatedProposer(address addr);
 error AcceptorIsProposer(address addr);
 error InvalidRefinancingLoanId(uint256 refinancingLoanId);
-error AvailableCreditLimitExceeded(uint256 used, uint256 limit);
-error InvalidAcceptorController(address acceptorController);
+error CallerNotAllowedAcceptor(address current, address allowed);
 error DefaultDateInPast(uint32 defaultDate, uint32 current);
 ```
 
@@ -321,7 +320,7 @@ error DefaultDateInPast(uint32 defaultDate, uint32 current);
 
 <summary><code>CallerNotLoanContract</code></summary>
 
-A CallerNotLoanContract error is thrown when a caller is missing a required hub tag.
+A `CallerNotLoanContract` error is thrown when the caller is not the loan contract specified in the proposal.
 
 This error has two parameters:
 
@@ -391,26 +390,14 @@ This error has one parameter:
 
 <details>
 
-<summary><code>AvailableCreditLimitExceeded</code></summary>
+<summary><code>CallerNotAllowedAcceptor</code></summary>
 
-An AvailableCreditLimitExceeded error is thrown when a proposal would exceed the available credit limit.
+A `CallerNotAllowedAcceptor` error is thrown when the proposal specifies an allowed acceptor and the caller is not that address.
 
 This error has two parameters:
 
-* `uint256`**`used`**
-* `uint256`**`limit`**
-
-</details>
-
-<details>
-
-<summary><code>InvalidAcceptorController</code></summary>
-
-A InvalidAcceptorController error is thrown when supplied acceptor controller isn't a valid acceptor controller contract.
-
-This error has one parameter:
-
-* `address`**`acceptorController`**
+* `address`**`current`**
+* `address`**`allowed`**
 
 </details>
 
