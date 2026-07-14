@@ -237,12 +237,16 @@ function decodeProposalData(bytes memory proposalData) public pure returns (Prop
 
 #### Overview
 
-Function to compute collateral amount from credit amount and credit per collateral unit.
+Function to compute the collateral amount from a credit amount using Chainlink price feeds, an LTV ratio, and asset decimals. Checks L2 sequencer uptime when configured.
 
-This function takes two arguments supplied by the caller:
+This function takes six arguments supplied by the caller:
 
+* `address`**`creditAddress`** - Address of the credit token
 * `uint256`**`creditAmount`** - Amount of credit
-* `uint256`**`creditPerCollateralUnit`** - Amount of credit per collateral unit with 38 decimals
+* `address`**`collateralAddress`** - Address of the collateral token
+* `address[] memory`**`feedIntermediaryDenominations`** - Chainlink price feed conversion path
+* `bool[] memory`**`feedInvertFlags`** - Flags for inverted price feeds
+* `uint256`**`loanToValue`** - LTV ratio with 4 decimals (e.g. 6231 = 62.31%)
 
 #### Implementation
 
@@ -321,16 +325,16 @@ This event has three parameters:
 ### `Errors`
 
 ```solidity
-error MinCollateralAmountNotSet();
+error MinCreditAmountNotSet();
 error InsufficientCreditAmount(uint256 current, uint256 limit);
 error IntermediaryDenominationsOutOfBounds(uint256 current, uint256 limit);
 ```
 
 <details>
 
-<summary><code>MinCollateralAmountNotSet</code></summary>
+<summary><code>MinCreditAmountNotSet</code></summary>
 
-MinCollateralAmountNotSet error is thrown when a proposal has no minimal collateral amount set.
+A `MinCreditAmountNotSet` error is thrown when a proposal has no minimum credit amount set.
 
 This error doesn't define any parameters.
 

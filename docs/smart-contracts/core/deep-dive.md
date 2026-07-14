@@ -35,7 +35,7 @@ bytes32 internal constant ACTIVE_LOAN = keccak256("PWN_ACTIVE_LOAN");
 
 Tags can be changed by the owner (we will talk about ownership aspects later) through the `setTag` function. There's also the `setTags` function that changes multiple tags in one call. The `hasTag` view function returns a boolean value given a contract `address` and a `bytes32` tag.
 
-Contracts in the PWN protocol checks if the caller has the appropriate tag assigned in the PWN Hug and reverts if not.
+Contracts in the PWN protocol check if the caller has the appropriate tag assigned in the PWN Hub and revert if not.
 
 ### Ownership
 
@@ -78,7 +78,7 @@ The Loan contracts are the primary contracts doing business logic. Given a propo
 When creating a new loan, the lender can choose a source of funds. The default is that the funds are owned by the lender's account and transferred directly to a borrower. However, the lender has another option and can use a pool to withdraw the funds at the time of loan creation first. It is done via pool adapters that handle the withdrawal to the lender account, after which the flow is the same as in the case of a direct source of funds. This allows the lender to create proposals without actually owning the credit asset and withdraw them only if accepted, accruing the interest from the pool in the meantime. The pool adapters are registered in the PWN Config and only PWNDAO is able to update them.
 
 :::info
-Currently PWN supports Compound V3 and Aave V3 as a source of funds. The number of pools will extended in the future.
+Currently PWN supports Compound V3 and Aave V3 as a source of funds. The number of pools will be extended in the future.
 :::
 
 ### PWNVault
@@ -171,4 +171,4 @@ The time lock delay is expected to increase as the protocol matures and PWNDAO i
 
 ## What now?
 
-This deep dive article has provided a comprehensive analysis of the architecture and properties of the PWN Protocol. If you want to learn more see our [Smart Contract Reference](smart-contract-reference/loan-types/simple-loan.md) for all contracts and the [`pwn_contracts`](https://github.com/PWNFinance/pwn_contracts) GitHub repository. Check out the tests to see how other contracts can interact with the protocol. If you have any questions feel free to reach out to us on our [Discord](https://discord.gg/aWghBQSdHv).
+This deep dive article has provided a comprehensive analysis of the architecture and properties of the PWN Protocol. If you want to learn more see our [Smart Contract Reference](smart-contract-reference/loan-types/simple-loan.md) for all contracts and the [`pwn_contracts`](https://github.com/PWNDAO/pwn_contracts) GitHub repository. Check out the tests to see how other contracts can interact with the protocol. If you have any questions feel free to reach out to us on our [Discord](https://discord.gg/aWghBQSdHv).

@@ -91,9 +91,9 @@ error InvalidSignature(address signer, bytes32 digest);
 
 <summary><code>InvalidSignatureLength</code></summary>
 
-InvalidSignatureLength event is emitted when signature length is not 64 nor 65 bytes.
+An `InvalidSignatureLength` error is thrown when the signature length is not 64 nor 65 bytes.
 
-This event has one parameter:
+This error has one parameter:
 
 * `uint256`**`length`**
 
@@ -103,9 +103,9 @@ This event has one parameter:
 
 <summary><code>InvalidSignature</code></summary>
 
-InvalidSignatureLength event is emitted when the signature is invalid.
+An `InvalidSignature` error is thrown when the signature is invalid.
 
-This event has one parameter:
+This error has two parameters:
 
 * `address`**`signer`**
 * `bytes32`**`digest`** - hash to distinguish different proposals
